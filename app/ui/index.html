@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'">
+<title>Home Movie Saver</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="window" id="window">
+
+  <header class="titlebar">
+    <button class="back hidden" id="backBtn" type="button" aria-label="Back to menu">
+      <svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 L2 10 L10 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Menu</span>
+    </button>
+    <div class="title">Home Movie Saver</div>
+    <div class="controls">
+      <button class="ctl min" id="minBtn" type="button" aria-label="Minimize"></button>
+      <button class="ctl max" id="maxBtn" type="button" aria-label="Maximize"></button>
+      <button class="ctl close" id="closeBtn" type="button" aria-label="Close"></button>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <section class="screen menu on" id="screen-menu">
+    <div class="icons" id="icons">
+      <div class="icon-item selected" data-mode="rip" tabindex="0" role="button" aria-label="iso rip">
+        <div class="icon-box">
+          <div class="dvd-tile menu-size"><div class="disc"></div></div>
+        </div>
+        <div class="label">iso rip</div>
+      </div>
+      <div class="icon-item" data-mode="compress" tabindex="0" role="button" aria-label="video compress">
+        <div class="icon-box">
+          <div class="compress-icon menu-size">
+            <div class="ci-inner">
+              <div class="disc"></div>
+              <div class="playbar"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M3 2 L16 10 L3 18 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg><div class="track"><div class="thumb"></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="label">video compress</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECT -->
+  <section class="screen select" id="screen-select">
+    <div class="groups">
+      <div class="group-label">Source</div>
+      <div class="card">
+        <div class="card-icon" id="sourceIcon"></div>
+        <div class="card-text">
+          <div class="card-title" id="sourceTitle"></div>
+          <div class="card-sub" id="sourceSub"></div>
+        </div>
+        <button class="choose" id="chooseSource" type="button">Choose…</button>
+      </div>
+      <div class="group-label spaced">Save to</div>
+      <div class="card">
+        <img class="card-icon" src="../assets/folder.png" alt="" draggable="false">
+        <div class="card-text">
+          <div class="card-title" id="destTitle"></div>
+          <div class="card-sub" id="destSub"></div>
+        </div>
+        <button class="choose" id="chooseDest" type="button">Choose…</button>
+      </div>
+    </div>
+    <div class="grow"></div>
+    <div class="actions">
+      <button class="primary" id="startBtn" type="button" disabled>Start</button>
+    </div>
+  </section>
+
+  <!-- LOADING (shared by both tasks) -->
+  <section class="screen loading" id="screen-loading">
+    <div class="loading-body">
+      <div class="dvd-tile big"><div class="disc spinning"></div></div>
+      <div class="line"><div class="line-fill" id="lineFill"></div></div>
+      <div class="loading-text">
+        <div class="loading-title" id="loadingTitle"></div>
+        <div class="loading-sub" id="loadingSub"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="secondary danger" id="cancelBtn" type="button">Cancel</button>
+    </div>
+  </section>
+
+  <!-- ALL DONE (shared) -->
+  <section class="screen done" id="screen-done">
+    <div class="done-body">
+      <div class="emoji" role="img" aria-label="Partying face">🥳</div>
+      <div class="done-text">
+        <div class="big-title">All Done</div>
+        <div class="sub" id="doneSub"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="doneMenuBtn" type="button">Back to Menu</button>
+    </div>
+  </section>
+
+  <!-- ERROR (shared) -->
+  <section class="screen error" id="screen-error">
+    <div class="error-body">
+      <div class="emoji" role="img" aria-label="Disappointed face">😞</div>
+      <div class="done-text">
+        <div class="mid-title">Something Went Wrong</div>
+        <div class="sub" id="errorSub"></div>
+        <div class="sub small" id="errorLog"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="retryBtn" type="button">Try Again</button>
+      <button class="secondary" id="errorMenuBtn" type="button">Back to Menu</button>
+    </div>
+  </section>
+
+  <!-- Resize handle: drag to make the whole window bigger or smaller -->
+  <div class="grip" id="grip" title="Drag to resize" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 20 20"><path d="M18 6 L6 18 M18 11 L11 18 M18 16 L16 18" fill="none" stroke="#B4B4BA" stroke-width="2" stroke-linecap="round"/></svg>
+  </div>
+
+  <!-- Drive picker -->
+  <div class="sheet-backdrop hidden" id="drivePicker">
+    <div class="sheet" role="dialog" aria-label="Choose a DVD drive">
+      <div class="sheet-title">Choose a DVD drive</div>
+      <div class="drive-list" id="driveList"></div>
+      <div class="sheet-actions">
+        <button class="secondary small-btn" id="refreshDrives" type="button">Refresh</button>
+        <button class="secondary small-btn" id="closePicker" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
