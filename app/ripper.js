@@ -13,6 +13,33 @@ const SECTOR = 2048;
 const SECTORS_PER_READ = 32; // 64 KB per read
 const SECTOR_RETRIES = 3;
 
+const PROTECTED_MSG =
+  'This disc is copy-protected, so it cannot be copied. Home Movie Saver only copies home recordings ' +
+  'that have no copy protection, such as camcorder discs and DVDs you burned yourself.';
+
+// DVD video is stored in 2048-byte packs. On copy-protected (CSS) discs the PES
+// header in each pack has its "scrambling control" bits set; home recordings
+// never set them. Returns true if any pack in the buffer is scrambled.
+function hasScrambledPack(buf, length) {
+  for (let off = 0; off + SECTOR <= length; off += SECTOR) {
+    if (buf[off] !== 0 || buf[off + 1] !== 0 || buf[off + 2] !== 1 || buf[off + 3] !== 0xba) continue;
+    let p = off + 14 + (buf[off + 13] & 7);
+    const end = off + SECTOR;
+    while (p + 7 < end && buf[p] === 0 && buf[p + 1] === 0 && buf[p + 2] === 1) {
+      const id = buf[p + 3];
+      const len = (buf[p + 4] << 8) | buf[p + 5];
+      const isMedia = (id >= 0xe0 && id <= 0xef) || (id >= 0xc0 && id <= 0xdf) || id === 0xbd;
+      if (isMedia && (buf[p + 6] & 0xc0) === 0x80) {
+        if (buf[p + 6] & 0x30) return true;
+        break;
+      }
+      if (!len) break;
+      p += 6 + len;
+    }
+  }
+  return false;
+}
+
 class RipError extends Error {
   constructor(message, detail) {
     super(message);
@@ -153,13 +180,14 @@ async function ripDisc(options) {
               break;
             }
             throw new RipError(
-              `Sector ${sector + s} of the disc could not be read. The disc may be scratched, dirty or copy-protected.`,
+              `Sector ${sector + s} of the disc could not be read. The disc may be scratched or dirty. Copy-protected discs are not supported.`,
               `${e.code || ''} ${e.message}`
             );
           }
         }
       }
       if (bytesRead === 0) break;
+      if (hasScrambledPack(buf, bytesRead)) throw new RipError(PROTECTED_MSG);
       await out.write(buf, 0, bytesRead);
       sector += Math.floor(bytesRead / SECTOR);
       if (bytesRead < count * SECTOR) break;
@@ -195,4 +223,4 @@ async function ripDisc(options) {
   }
 }
 
-module.exports = { listOpticalDrives, ripDisc, RipError, CancelledError, SECTOR };
+module.exports = { listOpticalDrives, ripDisc, RipError, CancelledError, SECTOR, hasScrambledPack };
