@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -35,10 +35,17 @@ jobs:
       - name: Package for Windows (64-bit)
         run: node pack.js
 
-      - name: Upload the app
-        uses: actions/upload-artifact@v4
+      - name: Zip the app
+        run: cd dist && zip -qr -9 ../Home-Movie-Saver-Windows.zip "Home Movie Saver-win32-x64"
+
+      - name: Publish public download (GitHub Release)
+        uses: softprops/action-gh-release@v2
         with:
-          name: Home-Movie-Saver-win64
-          path: "dist/Home Movie Saver-win32-x64/"
-          retention-days: 90
-          compression-level: 9
+          tag_name: v1.0.${{ github.run_number }}
+          name: Home Movie Saver for Windows v1.0.${{ github.run_number }}
+          make_latest: true
+          files: Home-Movie-Saver-Windows.zip
+          body: |
+            Home Movie Saver Premium for Windows 10/11 (64-bit).
+            Download Home-Movie-Saver-Windows.zip, unzip it, and run "Home Movie Saver.exe".
+            Windows may show an "unrecognised app" notice: choose More info, then Run anyway.
