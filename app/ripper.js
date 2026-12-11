@@ -10,6 +10,9 @@ const path = require('path');
 const { execFile } = require('child_process');
 
 const SECTOR = 2048;
+// Blank padding at the end of a disc that a drive may not report (150 sectors is the
+// common pad size; 600 leaves room for burner run-out blocks).
+const PAD_TOLERANCE_SECTORS = 600;
 const SECTORS_PER_READ = 32; // 64 KB per read
 const SECTOR_RETRIES = 3;
 
@@ -203,9 +206,24 @@ async function ripDisc(options) {
 
     if (sector === 0) throw new RipError('The disc appears to be empty or unreadable.');
     if (totalKnownFromDisc && sector < totalSectors) {
-      throw new RipError(
-        `The disc ended early at sector ${sector} of ${totalSectors}. The disc may be damaged.`
-      );
+      // Many discs (and Windows' virtual drive for mounted ISOs) stop reporting
+      // data a little before the size written in the file system, because the
+      // last sectors are only blank padding. A clean end within that small tail
+      // is not damage: fill the tail with zeros so the ISO keeps its full size.
+      const missing = totalSectors - sector;
+      if (missing <= PAD_TOLERANCE_SECTORS) {
+        const zeros = Buffer.alloc(SECTOR * SECTORS_PER_READ);
+        while (sector < totalSectors) {
+          const n = Math.min(SECTORS_PER_READ, totalSectors - sector);
+          await out.write(zeros, 0, n * SECTOR);
+          sector += n;
+        }
+        if (onProgress) onProgress(1, sector * SECTOR, sector * SECTOR);
+      } else {
+        throw new RipError(
+          `The disc ended early at sector ${sector} of ${totalSectors}. The disc may be damaged.`
+        );
+      }
     }
 
     await out.close();
