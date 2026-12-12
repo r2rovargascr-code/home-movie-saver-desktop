@@ -36,16 +36,16 @@ jobs:
         run: node pack.js
 
       - name: Zip the app
-        run: cd dist && zip -qr -9 ../Home-Movie-Saver-Windows.zip "Home Movie Saver-win32-x64"
+        run: cd dist && zip -qr -9 ../Rewind-Windows.zip "Rewind-win32-x64"
 
       - name: Publish public download (GitHub Release)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Home Movie Saver for Windows v1.0.${{ github.run_number }}
+          name: Rewind for Windows v1.0.${{ github.run_number }}
           make_latest: true
-          files: Home-Movie-Saver-Windows.zip
+          files: Rewind-Windows.zip
           body: |
-            Home Movie Saver Premium for Windows 10/11 (64-bit).
-            Download Home-Movie-Saver-Windows.zip, unzip it, and run "Home Movie Saver.exe".
+            Rewind Premium for Windows 10/11 (64-bit).
+            Download Rewind-Windows.zip, unzip it, and run "Rewind.exe".
             Windows may show an "unrecognised app" notice: choose More info, then Run anyway.

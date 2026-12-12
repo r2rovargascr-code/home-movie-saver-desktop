@@ -13,7 +13,7 @@ let job = null; // { controller, kind }
 
 // ---------- folders in Documents ----------
 function appFolder() {
-  return path.join(app.getPath('documents'), 'Home Movie Saver');
+  return path.join(app.getPath('documents'), 'Rewind');
 }
 function logsFolder() {
   return path.join(appFolder(), 'Error Logs');
@@ -29,7 +29,7 @@ function writeErrorLog(kind, err, context, lines) {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     const file = path.join(logsFolder(), `${stamp}-${kind}.log`);
     const body = [
-      `Home Movie Saver error log`,
+      `Rewind error log`,
       `Time: ${new Date().toString()}`,
       `Task: ${kind}`,
       `App version: ${app.getVersion()}`,
@@ -183,7 +183,7 @@ function createWindow() {
     maximizable: false,
     fullscreenable: false,
     show: false,
-    title: 'Home Movie Saver',
+    title: 'Rewind',
     backgroundColor: '#00000000',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),

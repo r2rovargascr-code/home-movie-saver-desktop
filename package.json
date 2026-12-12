@@ -1,16 +1,16 @@
 {
-  "name": "home-movie-saver-desktop",
+  "name": "rewind-desktop",
   "version": "1.0.0",
   "description": "DVD ISO ripper and 8 MB video compressor",
   "main": "app/main.js",
   "scripts": {
     "start": "electron ."
   },
-  "author": "Home Movie Saver",
+  "author": "Rewind",
   "license": "UNLICENSED",
   "devDependencies": {
     "@electron/packager": "^20.3.0",
     "electron": "^37.10.3"
   },
-  "productName": "Home Movie Saver"
+  "productName": "Rewind"
 }

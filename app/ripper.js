@@ -17,7 +17,7 @@ const SECTORS_PER_READ = 32; // 64 KB per read
 const SECTOR_RETRIES = 3;
 
 const PROTECTED_MSG =
-  'This disc is copy-protected, so it cannot be copied. Home Movie Saver only copies home recordings ' +
+  'This disc is copy-protected, so it cannot be copied. Rewind only copies home recordings ' +
   'that have no copy protection, such as camcorder discs and DVDs you burned yourself.';
 
 // DVD video is stored in 2048-byte packs. On copy-protected (CSS) discs the PES

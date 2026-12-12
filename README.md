@@ -1,4 +1,4 @@
-# Home Movie Saver
+# Rewind
 
 A Windows 10 desktop app with two jobs:
 
@@ -10,8 +10,8 @@ A Windows 10 desktop app with two jobs:
 GitHub builds the Windows app automatically every time the code changes.
 
 1. Open the [Actions tab](../../actions/workflows/build-windows.yml) and click the most recent successful **Build Windows app** run.
-2. Under **Artifacts**, click **Home-Movie-Saver-win64** to download it as a zip (you must be signed in to GitHub).
-3. Right-click the zip, choose **Extract All**, then open **Home Movie Saver.exe** inside the extracted folder. Keep the `.exe` in that folder; create a shortcut if you want it elsewhere.
+2. Under **Artifacts**, click **Rewind-win64** to download it as a zip (you must be signed in to GitHub).
+3. Right-click the zip, choose **Extract All**, then open **Rewind.exe** inside the extracted folder. Keep the `.exe` in that folder; create a shortcut if you want it elsewhere.
 
 Downloads are kept for 90 days. To make a fresh one at any time, open the Actions tab, choose **Build Windows app**, then **Run workflow**.
 
@@ -23,7 +23,7 @@ Windows SmartScreen may warn about an unrecognised app because it is not code-si
 - **ISO rip** — insert a DVD; the drive is picked automatically, or use **Choose…**. Pick a destination folder and press **Start Rip**.
 - **Video compress** — choose any video and a destination folder, then press **Start Compress**. The result is saved as `<name>_8mb.mp4`.
 - **Window size** — drag the handle in the bottom-right corner; the window keeps its shape. Ctrl + mouse wheel, Ctrl + / Ctrl − and Ctrl + 0 also work. The green button switches between your size and the largest size that fits the screen. The size is remembered.
-- **Folders** — on first launch the app creates `Documents\Home Movie Saver`, containing `Error Logs` (a log is written for every failure) and `Images` (reserved for a future feature).
+- **Folders** — on first launch the app creates `Documents\Rewind`, containing `Error Logs` (a log is written for every failure) and `Images` (reserved for a future feature).
 
 ## Building from source
 
@@ -31,7 +31,7 @@ Requirements: Node.js 20 or later.
 
 1. `npm install`
 2. Place a 64-bit Windows `ffmpeg.exe` that includes the libx264 encoder in `bin/`, with its licence as `bin/FFMPEG-LICENSE.txt` (see `bin/README.md`).
-3. `node pack.js` — the packaged app is written to `dist/Home Movie Saver-win32-x64`.
+3. `node pack.js` — the packaged app is written to `dist/Rewind-win32-x64`.
 
 `npm start` runs the app in development mode (on Windows it uses `bin/ffmpeg.exe`; elsewhere it uses `ffmpeg` from the PATH).
 

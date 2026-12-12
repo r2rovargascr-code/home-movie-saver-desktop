@@ -266,7 +266,7 @@ $('startBtn').addEventListener('click', async () => {
   } else {
     $('errorSub').textContent = result.message || 'Something unexpected happened.';
     $('errorLog').textContent = result.logFile
-      ? 'A log was saved in Documents › Home Movie Saver › Error Logs.'
+      ? 'A log was saved in Documents › Rewind › Error Logs.'
       : '';
     show('error');
   }
